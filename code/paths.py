@@ -1,0 +1,27 @@
+"""Project paths. Every script imports these; nothing hard-codes a directory."""
+import os
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(SCRIPTS))
+def d(name: str) -> str:
+    p = os.path.join(ROOT, name)
+    os.makedirs(p, exist_ok=True)
+    return p
+PROTOCOL    = lambda: d("00_PROTOCOL")
+LITERATURE  = lambda: d("01_LITERATURE")
+REGULATORY  = lambda: d("02_REGULATORY")
+UNIVERSE    = lambda: d("03_DEVICE_UNIVERSE")
+RETRIEVAL   = lambda: d("04_RETRIEVAL")
+RAW         = lambda: d("05_RAW_DATA")
+COHORT      = lambda: d("06_COHORT")
+DICT        = lambda: d("07_DICTIONARIES")
+NLP         = lambda: d("08_NLP")
+ANNOT       = lambda: d("09_ANNOTATION")
+VALID       = lambda: d("10_VALIDATION")
+ANALYSIS    = lambda: d("11_ANALYSIS")
+TABLES      = lambda: d("12_TABLES")
+FIGURES     = lambda: d("13_FIGURES")
+SUPP        = lambda: d("14_SUPPLEMENTARY")
+MANUSCRIPT  = lambda: d("15_MANUSCRIPT")
+AUDIT       = lambda: d("16_AUDIT")
+LOGS        = lambda: d("18_LOGS")
+DELIV       = lambda: d("19_FINAL_DELIVERABLES")
